@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une candidature</title>
+</head>
+<body>
+    <h1>Ajouter un candidature</h1>
+    <form action="" method="POST">
+        <label for="">Nom de l'entreprise</label>
+        <input type="text" name="nom_etps"><br>
+        <label for="">Date</label>
+        <input type="date">
+    </form>
+</body>
+</html>
