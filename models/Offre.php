@@ -14,12 +14,12 @@ public static function find($id){
       $sql = Database::connect();
       $req = $sql->prepare('SELECT * FROM offre WHERE id_offre = ? ');
       $req->execute([$id]);
-      return $req->fetchAll();
+      return $req->fetch();
    }
 
    public static function add($date,$nom_etps,$poste,$numero,$id_user){
      $sql = Database::connect();
-     $req = $sql->prepare('INSERT INTO offre(date,nom_etps,poste,numero,id_user) VALUES(?,?,?,?,?,?)');
+     $req = $sql->prepare('INSERT INTO offre(date,nom_etps,poste,numero,id_user) VALUES(?,?,?,?,?)');
      return $req->execute([$date,$nom_etps,$poste,$numero,$id_user]);
    }
 

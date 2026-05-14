@@ -1,7 +1,14 @@
 <?php
 
 class UserController{
-    
+
+public function dashboard(){
+    $id = $_SESSION['user_id'];
+    $user = User::findid($id);
+    $offres = Offre::All($id);
+    require  __DIR__ . '/../views/user/dashboard.php';
+}
+
 public function profil(){
     $id = $_SESSION['user_id'];
     $user = User::findid($id);
@@ -14,12 +21,12 @@ public function edit(){
     if (isset($user)) {
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $name = $_POST['nom'];
-            $email = $_POST['email'];
-            $password = $_POST['password'];
-            $domaine = $_POST['domaine'];
+        $email = $_POST['email'];
+        $password = password_hash($_POST['password'],PASSWORD_DEFAULT);
+        $domaine = $_POST['domaine'];
             $update = User::update($id,$name,$email,$password,$domaine);
             if ($update) {
-                header('Location: /tableur/user/profil');
+                header('Location: ' . BASE_URL . '/user/profil');
             }else{
                 $error = "erreur lors de la modification.";
             }
@@ -36,11 +43,12 @@ public function register(){
         $domaine = $_POST['domaine'];
         if (User::find($email)) {
             die ("Cet email existe déjà.");
+            
         }
         $user = User::add($name,$email,$password,$domaine);
         
         if ($user) {
-            header('location: /tableur/user/login');
+            header('location: ' . BASE_URL . '/user/login');
             // $error = "Inscription réussie, vous pouvez maintenant vous connecter.";
         }else{
             $error = "erreur lors de l'inscription.";
@@ -57,12 +65,21 @@ public function login(){
         $user = User::find($email);
         if ($user && password_verify($password, $user['password'])) {
             $_SESSION['user_id'] = $user['id_user'];
-            header('location: /tableur/user/profil');
+            $_SESSION['role'] = $user['role'];
+            $date = date('Y-m-d H:i:s');
+            User::connexion($user['id_user'], $date);
+            header('location: ' . BASE_URL . '/user/profil');
         }else{
             $error = "Email ou mot de passe incorrect.";
         }
     }
     require  __DIR__ . '/../views/user/login.php';
+}
+
+//deconnexion
+public function logout(){
+    session_destroy();
+    header('location: ' . BASE_URL . '/user/login');
 }
 
 }

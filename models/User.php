@@ -41,4 +41,17 @@ class User{
       return $req->fetch();
    }
 
+   public static function connexion($id,$date){
+      $sql = Database::connect();
+      $req = $sql->prepare('UPDATE user SET der_conx = ? WHERE id_user = ?');
+      return $req->execute([$date,$id]);
+   }
+   
+   // liste des utilisateurs connectés par date de connexion
+   public static function connectedUsers(){
+      $sql = Database::connect();
+      $req = $sql->prepare('SELECT nom, der_conx FROM user WHERE der_conx IS NOT NULL ORDER BY der_conx DESC');
+      $req->execute();
+      return $req->fetchAll();
+   }
 }

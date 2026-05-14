@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $offre = Offre::add($date,$nom_etps,$poste,$numero,$id_user);
 
     if ($offre) {
-        location('header:/tableur/views/offre/list');
+        header('Location: ' . BASE_URL . '/offre/list');
     }else{
         $msg = "erreur lors de l'ajoute.";
     }
@@ -23,7 +23,7 @@ require  __DIR__ . '/../views/offre/create.php';
 }
 
 public function edit($id=null){
-$candidature = Offre::getOne($id);
+$candidature = Offre::find($id);
    if (isset($candidature)) {
     
 
@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $offre = Offre::update($date,$nom_etps,$poste,$numero,$id);
 
     if ($offre) {
-        location('header:/tableur/views/offre/list');
+        header('Location: ' . BASE_URL . '/offre/list');
     }else{
         $msg = "erreur lors de l'ajoute.";
     }
@@ -47,13 +47,15 @@ require  __DIR__ . '/../views/offre/edit.php';
 }
 public function list(){
     // $id = $_SESSION['user_id'];
-    $id = 1;
+    $id = $_SESSION['user_id'];
+    $user = User::findid($id);
     $offres = Offre::All($id);
     require  __DIR__ . '/../views/offre/list.php';
 }
 
 public function delete($id=null){
     $offres = Offre::delete($id);
-    require  __DIR__ . '/../views/offre/list.php';
+        header('Location: ' . BASE_URL . '/offre/list');
+    // require  __DIR__ . '/../views/offre/list.php';
 }
 }

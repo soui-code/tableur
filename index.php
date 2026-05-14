@@ -2,6 +2,7 @@
 
 require __DIR__ . '/core/autoload.php';
 require __DIR__ . '/core/session.php';
+require __DIR__ . '/config/config.php';
 
 $url = $_GET['url'] ?? 'user/register';
 $urlPart = explode('/',trim($url,'/'));
